@@ -1,7 +1,14 @@
-def translate_text(hindi_text):
-    """
-    Mock Translation
-    Later replace with Bhashini.
-    """
+from deep_translator import GoogleTranslator
 
-    return "I have had fever and headache for three days."
+def translate_text(text):
+
+    try:
+
+        return GoogleTranslator(
+            source="hi",
+            target="en"
+        ).translate(text)
+
+    except:
+
+        return text

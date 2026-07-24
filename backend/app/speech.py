@@ -1,7 +1,7 @@
-def speech_to_text(audio_file):
-    """
-    Mock Speech-to-Text
-    Later replace with Whisper/Bhashini.
-    """
+def speech_to_text(audio_path):
 
-    return "मुझे तीन दिनों से बुखार है और सिर दर्द है।"
+    return (
+        "मुझे तीन दिनों से बुखार है "
+        "और सिर दर्द है। "
+        "पैरासिटामोल 650 मिलीग्राम दिन में दो बार।"
+    )
