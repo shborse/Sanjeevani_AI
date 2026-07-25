@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sanjeevani AI — Speak. Diagnose. Generate.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="pulse-bar" id="pulseBar" aria-hidden="true">
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="pulse-svg">
+    <polyline id="pulseLine" fill="none" stroke="currentColor" stroke-width="2"
+      points="0,20 140,20 160,6 180,34 200,20 340,20 360,4 380,36 400,20 1200,20" />
+  </svg>
+</div>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">సం</span>
+    <div class="brand-text">
+      <h1>Sanjeevani AI</h1>
+      <p class="tagline">Speak. Diagnose. Generate. <em>Healthcare in every language.</em></p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span class="badge" id="apiStatusBadge">checking backend…</span>
+    <span class="team-tag">Team Pulse Intelligence · COEP Technological University</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- LEFT: intake + recorder -->
+  <section class="panel intake-panel" aria-labelledby="intakeHeading">
+    <h2 id="intakeHeading" class="panel-title"><span class="step-no">1</span> Voice input</h2>
+    <p class="panel-sub">A doctor or ASHA worker speaks the consultation in a regional language. No typing.</p>
+
+    <div class="field-row">
+      <label for="patientName">Patient name</label>
+      <input type="text" id="patientName" placeholder="e.g. Ramesh Kumar" />
+    </div>
+    <div class="field-row two-up">
+      <div>
+        <label for="patientAge">Age</label>
+        <input type="number" id="patientAge" placeholder="45" min="0" max="120" />
+      </div>
+      <div>
+        <label for="patientGender">Gender</label>
+        <select id="patientGender">
+          <option value="">—</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <label for="clinicianName">Clinician / worker name</label>
+      <input type="text" id="clinicianName" placeholder="e.g. Dr. Meera Rao" />
+    </div>
+    <div class="field-row">
+      <label for="sourceLanguage">Spoken language</label>
+      <select id="sourceLanguage">
+        <option value="hi">Hindi</option>
+        <option value="doi">Dogri</option>
+        <option value="pa">Punjabi</option>
+        <option value="mr">Marathi</option>
+        <option value="bn">Bengali</option>
+        <option value="ta">Tamil</option>
+        <option value="te">Telugu</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="recorder">
+      <button id="recordBtn" class="mic-btn" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true"></span>
+      </button>
+      <div class="recorder-status">
+        <span id="recordTimer">00:00</span>
+        <span id="recordHint">Tap to start recording</span>
+      </div>
+    </div>
+
+    <div class="file-alt">
+      <label for="audioUpload">…or upload an audio file</label>
+      <input type="file" id="audioUpload" accept="audio/*" />
+    </div>
+
+    <audio id="playback" controls class="hidden"></audio>
+
+    <button id="processBtn" class="primary-btn" disabled>Run Sanjeevani pipeline →</button>
+    <p class="error-msg" id="intakeError"></p>
+  </section>
+
+  <!-- MIDDLE: pipeline trace -->
+  <section class="panel pipeline-panel" aria-labelledby="pipelineHeading">
+    <h2 id="pipelineHeading" class="panel-title"><span class="step-no">2–3</span> Transcribe, translate &amp; parse</h2>
+
+    <ol class="pipeline-steps" id="pipelineSteps">
+      <li data-step="upload"><span class="dot"></span> Uploading audio</li>
+      <li data-step="transcribe"><span class="dot"></span> Transcribing speech</li>
+      <li data-step="translate"><span class="dot"></span> Translating to English</li>
+      <li data-step="parse"><span class="dot"></span> Extracting symptoms &amp; dosage</li>
+    </ol>
+
+    <div class="transcript-block">
+      <h3>Raw transcript <span class="lang-chip" id="langChip">HI</span></h3>
+      <p id="rawTranscript" class="transcript-text placeholder">Transcript will appear here once processed.</p>
+    </div>
+    <div class="transcript-block">
+      <h3>English translation</h3>
+      <p id="englishTranscript" class="transcript-text placeholder">Translation will appear here once processed.</p>
+    </div>
+  </section>
+
+  <!-- RIGHT: structured prescription -->
+  <section class="panel rx-panel" aria-labelledby="rxHeading">
+    <h2 id="rxHeading" class="panel-title"><span class="step-no">4</span> Structured prescription</h2>
+
+    <div id="rxEmpty" class="rx-empty">
+      <p>Once processed, the structured prescription — ready for ABDM records — appears here.</p>
+    </div>
+
+    <div id="rxContent" class="hidden">
+      <div class="rx-block">
+        <h3>Symptoms</h3>
+        <ul id="rxSymptoms" class="chip-list"></ul>
+      </div>
+
+      <div class="rx-block">
+        <h3>Diagnosis notes</h3>
+        <p id="rxDiagnosis" class="rx-text"></p>
+      </div>
+
+      <div class="rx-block">
+        <h3>Medicines</h3>
+        <table class="rx-table" id="rxMedTable">
+          <thead>
+            <tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th></tr>
+          </thead>
+          <tbody id="rxMedBody"></tbody>
+        </table>
+      </div>
+
+      <div class="rx-block">
+        <h3>Advice</h3>
+        <p id="rxAdvice" class="rx-text"></p>
+      </div>
+
+      <div class="rx-block">
+        <h3>Follow-up</h3>
+        <p id="rxFollowup" class="rx-text"></p>
+      </div>
+
+      <div id="rxFlags" class="rx-flags hidden">
+        <h3>⚠ Flagged for doctor confirmation</h3>
+        <ul id="rxFlagsList"></ul>
+        <label class="confirm-row">
+          <input type="checkbox" id="confirmCheckbox" />
+          I've reviewed the flagged fields above and confirm this prescription.
+        </label>
+      </div>
+
+      <div class="rx-actions">
+        <button id="confirmBtn" class="secondary-btn">Confirm record</button>
+        <button id="generatePdfBtn" class="primary-btn">Generate ABDM-ready PDF</button>
+      </div>
+      <a id="pdfLink" class="pdf-link hidden" href="#" target="_blank" rel="noopener">↓ Download prescription PDF</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>SS26 · AI First Hackathon — Track 2: AI in Healthcare &amp; Well-Being · Sanjeevani AI is an AI-assisted drafting
+  tool. All prescriptions require clinician review before dispensing.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
