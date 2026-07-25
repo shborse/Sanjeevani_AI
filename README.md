@@ -1,4 +1,37 @@
-Sanjeevani AI  An AI-powered medical consultation assistant that converts a doctor's voice consultation into a structured digital medical record and prescription.Problem StatementDoctors in multilingual regions often spend significant time manually documenting patient consultations. Language barriers and paperwork increase consultation time and can lead to incomplete or inconsistent records.Sanjeevani AI aims to simplify this process by automatically processing spoken consultations and generating structured medical information.FeaturesUpload doctor consultation audio  Speech-to-Text (Mock Implementation)  Hindi to English Translation (Mock Implementation)  AI-based Medical Information Extraction (Mock Implementation)  REST API using FastAPI  Interactive API Documentation using Swagger UI  Project ArchitecturePlaintextDoctor Audio
+Sanjeevani AI
+
+An AI-powered medical consultation assistant that converts a doctor's voice consultation into a structured digital medical record and prescription.
+
+## Problem Statement
+
+Doctors in multilingual regions often spend significant time manually documenting patient consultations. Language barriers and paperwork increase consultation time and can lead to incomplete or inconsistent records.
+Sanjeevani AI aims to simplify this process by automatically processing spoken consultations and generating structured medical information.
+
+## Features
+
+* Upload doctor consultation audio
+
+
+* Speech-to-Text (Mock Implementation)
+
+
+* Hindi to English Translation (Mock Implementation)
+
+
+* AI-based Medical Information Extraction (Mock Implementation)
+
+
+* REST API using FastAPI
+
+
+* Interactive API Documentation using Swagger UI
+
+
+
+## Project Architecture
+
+```text
+Doctor Audio
       │
       ▼
 Upload Audio
@@ -14,28 +47,91 @@ Medical Information Parser
       │
       ▼
 Structured JSON Response
-Tech StackBackendPython 3  FastAPI  Uvicorn  FrontendHTML5 (index.html)  CSS3 (css/style.css)  JavaScript (js/app.js)  Planned AI IntegrationsOpenAI Whisper / Bhashini (Speech-to-Text)  Bhashini Translation API  Gemini / OpenAI LLM (Medical Parsing)  Project StructurePlaintextSanjeevani_AI
+
+```
+
+## Tech Stack
+
+### Backend
+
+* Python 3
+
+
+* FastAPI
+
+
+* Uvicorn
+
+
+
+### Frontend
+
+* HTML5 (`index.html`)
+
+
+* CSS3 (`css/style.css`)
+
+
+* JavaScript (`js/app.js`)
+
+
+
+### Planned AI Integrations
+
+* OpenAI Whisper / Bhashini (Speech-to-Text)
+
+
+* Bhashini Translation API
+
+
+* Gemini / OpenAI LLM (Medical Parsing)
+
+
+
+## Project Structure
+
+```text
+Sanjeevani_AI
 │
-├── index.html
+├── index.html[cite: 1]
 ├── css
-│   └── style.css
+│   └── style.css[cite: 1]
 ├── js
-│   └── app.js
+│   └── app.js[cite: 1]
 ├── backend
 │   ├── app
-│   │   ├── database.py
-│   │   ├── main.py
-│   │   ├── parser.py
-│   │   ├── pdf_generator.py
-│   │   ├── schemas.py
-│   │   ├── speech.py
-│   │   └── translate.py
+│   │   ├── database.py[cite: 1]
+│   │   ├── main.py[cite: 1]
+│   │   ├── parser.py[cite: 1]
+│   │   ├── pdf_generator.py[cite: 1]
+│   │   ├── schemas.py[cite: 1]
+│   │   ├── speech.py[cite: 1]
+│   │   └── translate.py[cite: 1]
 │   │
-│   └── requirements.txt
+│   └── requirements.txt[cite: 1]
 │
-├── .gitignore
-└── README.md
-API EndpointProcess AudioMethod: POST  Endpoint: /process-audio  RequestUpload an audio file using multipart/form-data.  Sample ResponseJSON{
+├── .gitignore[cite: 1]
+└── README.md[cite: 1]
+
+```
+
+## API Endpoint
+
+### Process Audio
+
+* **Method:** `POST`
+
+* **Endpoint:** `/process-audio`
+
+
+### Request
+
+Upload an audio file using `multipart/form-data`.
+
+### Sample Response
+
+```json
+{
   "uploaded_file": "doctor.wav",
   "transcript": "मुझे तीन दिनों से बुखार है और सिर दर्द है।",
   "translation": "I have had fever and headache for three days.",
@@ -57,11 +153,122 @@ API EndpointProcess AudioMethod: POST  Endpoint: /process-audio  RequestUpload a
     "flags": []
   }
 }
-Installation1. Clone the repositoryBashgit clone https://github.com/shborse/Sanjeevani_AI.git
-2. Move into the projectBashcd Sanjeevani_AI
-3. Create a virtual environmentBashpython -m venv venv
-4. Activate the virtual environment (Windows)Bashvenv\Scripts\activate
-5. Install backend dependenciesBashpip install -r backend/requirements.txt
-6. Run the backend serverBashcd backend/app
+
+```
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shborse/Sanjeevani_AI.git
+
+```
+
+### 2. Move into the project
+
+```bash
+cd Sanjeevani_AI
+
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+
+```
+
+### 4. Activate the virtual environment (Windows)
+
+```bash
+venv\Scripts\activate
+
+```
+
+### 5. Install backend dependencies
+
+```bash
+pip install -r backend/requirements.txt
+
+```
+
+### 6. Run the backend server
+
+```bash
+cd backend/app
 python -m uvicorn main:app --reload
-7. Open Swagger DocumentationNavigate to: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)  8. Run the FrontendOpen index.html directly in your browser or serve it using a local development server (like Live Server in VS Code) to interact with the backend.  Current StatusBackend API completed  Audio upload endpoint completed  Mock Speech-to-Text implemented  Mock Translation implemented  Mock Medical Parser implemented[cite: 1]Frontend interface components integrated[cite: 1]Future WorkIntegrate Bhashini Speech-to-Text API[cite: 1]Integrate Bhashini Translation API[cite: 1]Integrate Gemini/OpenAI for medical parsing[cite: 1]Generate PDF prescriptions[cite: 1]Store consultation history in SQLite[cite: 1]Electronic Health Record (EHR) integration[cite: 1]Doctor authentication and dashboard[cite: 1]TeamShreya Borse – AI & Backend[cite: 1]Gayatri – Frontend[cite: 1]Mayuri – Automation & Workflow[cite: 1]LicenseThis project is developed for educational and hackathon purposes.[cite: 1]
+
+```
+
+### 7. Open Swagger Documentation
+
+* Navigate to: `[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`
+
+
+### 8. Run the Frontend
+
+* Open `index.html` directly in your browser or serve it using a local development server (like Live Server in VS Code) to interact with the backend.
+
+
+
+## Current Status
+
+* Backend API completed
+
+
+* Audio upload endpoint completed
+
+
+* Mock Speech-to-Text implemented
+
+
+* Mock Translation implemented
+
+
+* Mock Medical Parser implemented
+
+
+* Frontend interface components integrated
+
+
+
+## Future Work
+
+* Integrate Bhashini Speech-to-Text API
+
+
+* Integrate Bhashini Translation API
+
+
+* Integrate Gemini/OpenAI for medical parsing
+
+
+* Generate PDF prescriptions
+
+
+* Store consultation history in SQLite
+
+
+* Electronic Health Record (EHR) integration
+
+
+* Doctor authentication and dashboard
+
+
+
+## Team
+
+* **Shreya Borse** – AI & Backend
+
+
+* **Gayatri** – Frontend
+
+
+* **Mayuri** – Automation & Workflow
+
+
+
+## License
+
+This project is developed for educational and hackathon purposes.
