@@ -1,6 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import FileResponse
-
 from .schemas import ConsultationResponse
 from .speech import speech_to_text
 from .translate import translate_text
