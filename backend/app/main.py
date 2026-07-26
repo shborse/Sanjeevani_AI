@@ -1,27 +1,20 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import FileResponse
-from schemas import ConsultationResponse
+
+from .schemas import ConsultationResponse
+from .speech import speech_to_text
+from .translate import translate_text
+from .parser import parse_medical_text
+from .database import (
+    save_consultation,
+    get_all_consultations,
+    get_consultation,
+)
+from .pdf_generator import generate_pdf
+
 import os
 import json
 import logging
-
-from speech import speech_to_text
-from translate import translate_text
-from parser import parse_medical_text
-from database import (
-    save_consultation,
-    get_all_consultations,
-    get_consultation
-)
-from pdf_generator import generate_pdf
-
-# ----------------------------------------
-# Logging
-# ----------------------------------------
-
-logging.basicConfig(level=logging.INFO)
-
-# ----------------------------------------
 # App
 # ----------------------------------------
 
