@@ -1,274 +1,524 @@
-Sanjeevani AI
+# Sanjeevani AI
 
-An AI-powered medical consultation assistant that converts a doctor's voice consultation into a structured digital medical record and prescription.
+## AI-Powered Medical Voice Consultation Assistant
 
-## Problem Statement
+Sanjeevani AI is an AI-powered healthcare assistant that converts doctor-patient voice consultations into structured digital medical records.
 
-Doctors in multilingual regions often spend significant time manually documenting patient consultations. Language barriers and paperwork increase consultation time and can lead to incomplete or inconsistent records.
-Sanjeevani AI aims to simplify this process by automatically processing spoken consultations and generating structured medical information.
+The system processes consultation audio, converts speech into text, translates multilingual conversations, extracts important medical information, and generates structured prescription-ready outputs.
 
-## Features
-
-* Upload doctor consultation audio
+The project aims to reduce manual documentation workload for doctors and improve healthcare accessibility in multilingual regions.
 
 
-* Speech-to-Text (Mock Implementation)
+# Problem Statement
+
+Doctors spend significant time manually documenting patient consultations after every visit.
+
+Common challenges:
+
+- Manual documentation increases consultation time
+- Language barriers affect communication
+- Important patient information can be missed
+- Maintaining structured digital medical records is difficult
+
+Sanjeevani AI solves this problem by automatically processing voice consultations and converting them into structured medical information.
 
 
-* Hindi to English Translation (Mock Implementation)
+# Features
+
+## Audio Processing
+
+- Upload doctor consultation audio
+- Record consultation audio through browser microphone
+- Process voice input through backend pipeline
+
+## AI Pipeline
+
+- Speech-to-Text conversion
+- Hindi to English translation
+- Medical information extraction
+- Structured JSON generation
+
+## Medical Record Generation
+
+Extracts:
+
+- Symptoms
+- Duration of symptoms
+- Suspected condition
+- Prescribed medicines
+- Dosage information
+- Medical notes
+- Warning flags
+
+## Backend
+
+- FastAPI REST API
+- Swagger API documentation
+- Audio processing pipeline
+- PDF prescription generation
+
+## Frontend
+
+- Interactive medical dashboard
+- Audio upload interface
+- Voice recording support
+- Processing status display
+- Structured prescription display
 
 
-* AI-based Medical Information Extraction (Mock Implementation)
-
-
-* REST API using FastAPI
-
-
-* Interactive API Documentation using Swagger UI
-
-
-
-## Project Architecture
-
-```text
-Doctor Audio
-      │
-      ▼
-Upload Audio
-      │
-      ▼
-Speech-to-Text
-      │
-      ▼
-Translation
-      │
-      ▼
-Medical Information Parser
-      │
-      ▼
-Structured JSON Response
+# System Architecture
 
 ```
+Doctor Consultation Audio
 
-## Tech Stack
+          |
+          v
 
-### Backend
+     Audio Upload
 
-* Python 3
+          |
+          v
+
+    FastAPI Backend
+
+          |
+          v
+
+   Speech-to-Text
+
+          |
+          v
+
+    Translation
+
+          |
+          v
+
+ Medical Information Parser
+
+          |
+          v
+
+ Structured Medical JSON
+
+          |
+          v
+
+ Prescription Generation
+```
+
+# Tech Stack
+
+## Backend
+
+- Python 3.x
+- FastAPI
+- Uvicorn
+- Pydantic
+- SQLite
+- REST APIs
+
+## Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- MediaRecorder API
+- Fetch API
+
+## AI Components
+
+Current implementation:
+
+- Mock Speech-to-Text module
+- Mock Translation module
+- Mock Medical Parser
+
+Planned integrations:
+
+- OpenAI Whisper / Bhashini Speech API
+- Bhashini Translation API
+- Gemini / OpenAI LLM for medical information extraction
 
 
-* FastAPI
+# Project Structure
 
-
-* Uvicorn
-
-
-
-### Frontend
-
-* HTML5 (`index.html`)
-
-
-* CSS3 (`css/style.css`)
-
-
-* JavaScript (`js/app.js`)
-
-
-
-### Planned AI Integrations
-
-* OpenAI Whisper / Bhashini (Speech-to-Text)
-
-
-* Bhashini Translation API
-
-
-* Gemini / OpenAI LLM (Medical Parsing)
-
-
-
-## Project Structure
-
-```text
+```
 Sanjeevani_AI
 │
-├── index.html[cite: 1]
-├── css
-│   └── style.css[cite: 1]
-├── js
-│   └── app.js[cite: 1]
-├── backend
-│   ├── app
-│   │   ├── database.py[cite: 1]
-│   │   ├── main.py[cite: 1]
-│   │   ├── parser.py[cite: 1]
-│   │   ├── pdf_generator.py[cite: 1]
-│   │   ├── schemas.py[cite: 1]
-│   │   ├── speech.py[cite: 1]
-│   │   └── translate.py[cite: 1]
+├── frontend
 │   │
-│   └── requirements.txt[cite: 1]
+│   ├── index.html
+│   │
+│   ├── css
+│   │   └── style.css
+│   │
+│   └── js
+│       └── app.js
 │
-├── .gitignore[cite: 1]
-└── README.md[cite: 1]
-
+├── backend
+│   │
+│   ├── requirements.txt
+│   │
+│   └── app
+│       │
+│       ├── main.py
+│       ├── database.py
+│       ├── schemas.py
+│       ├── speech.py
+│       ├── translate.py
+│       ├── parser.py
+│       └── pdf_generator.py
+│
+├── audio
+│
+├── outputs
+│
+├── .gitignore
+│
+└── README.md
 ```
 
-## API Endpoint
 
-### Process Audio
+# API Documentation
 
-* **Method:** `POST`
+## Health Check
 
-* **Endpoint:** `/process-audio`
+### Endpoint
 
+```
+GET /health
+```
 
-### Request
-
-Upload an audio file using `multipart/form-data`.
-
-### Sample Response
+### Response
 
 ```json
 {
+    "status": "healthy",
+    "service": "Sanjeevani AI Backend"
+}
+```
+
+---
+
+# Process Consultation Audio
+
+## Endpoint
+
+```
+POST /process-audio
+```
+
+## Request Type
+
+```
+multipart/form-data
+```
+
+Parameter:
+
+```
+audio : audio file
+```
+
+Example:
+
+```
+doctor_consultation.wav
+```
+
+
+## Sample Response
+
+```json
+{
+  "consultation_id": 1,
   "uploaded_file": "doctor.wav",
-  "transcript": "मुझे तीन दिनों से बुखार है और सिर दर्द है।",
-  "translation": "I have had fever and headache for three days.",
-  "structured_data": {
-    "symptoms": [
+
+  "transcript":
+  "मुझे तीन दिनों से बुखार है और सिर दर्द है।",
+
+  "translation":
+  "I have had fever and headache for three days.",
+
+  "structured_data":
+  {
+    "symptoms":
+    [
       "Fever",
       "Headache"
     ],
-    "duration": "3 days",
-    "suspected_condition": "Viral Fever",
-    "prescribed_medication": [
+
+    "duration":
+    "3 days",
+
+    "suspected_condition":
+    "Viral Fever",
+
+    "prescribed_medication":
+    [
       {
-        "name": "Paracetamol",
-        "dosage": "650 mg twice daily",
-        "confidence": 0.96
+        "name":
+        "Paracetamol",
+
+        "dosage":
+        "650 mg twice daily"
       }
-    ],
-    "patient_history_notes": "No previous medical history",
-    "flags": []
+    ]
   }
 }
-
 ```
 
-## Installation
 
-### 1. Clone the repository
+# Local Setup Instructions
+
+## Prerequisites
+
+Install:
+
+- Python 3.10+
+- Git
+- Browser (Chrome/Edge recommended)
+- 
+
+# Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/shborse/Sanjeevani_AI.git
-
 ```
 
-### 2. Move into the project
+Move into project:
 
 ```bash
 cd Sanjeevani_AI
-
 ```
 
-### 3. Create a virtual environment
+
+# Step 2: Backend Setup
+
+Navigate to backend:
+
+```bash
+cd backend
+```
+
+
+## Create Virtual Environment
+
+Windows:
 
 ```bash
 python -m venv venv
-
 ```
 
-### 4. Activate the virtual environment (Windows)
+Activate:
 
 ```bash
 venv\Scripts\activate
-
 ```
 
-### 5. Install backend dependencies
+Linux/Mac:
 
 ```bash
-pip install -r backend/requirements.txt
-
+source venv/bin/activate
 ```
 
-### 6. Run the backend server
+
+## Install Dependencies
 
 ```bash
-cd backend/app
-python -m uvicorn main:app --reload
-
+pip install -r requirements.txt
 ```
 
-### 7. Open Swagger Documentation
+# Step 3: Run Backend Server
 
-* Navigate to: `[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`
+Navigate:
 
+```bash
+cd app
+```
 
-### 8. Run the Frontend
+Start FastAPI:
 
-* Open `index.html` directly in your browser or serve it using a local development server (like Live Server in VS Code) to interact with the backend.
+```bash
+uvicorn main:app --reload
+```
 
+Successful startup:
 
-
-## Current Status
-
-* Backend API completed
-
-
-* Audio upload endpoint completed
-
-
-* Mock Speech-to-Text implemented
-
-
-* Mock Translation implemented
+```
+Uvicorn running on http://127.0.0.1:8000
+```
 
 
-* Mock Medical Parser implemented
+# Step 4: Verify Backend
+
+Open:
+
+```
+http://127.0.0.1:8000/health
+```
+
+Expected response:
+
+```json
+{
+ "status":"healthy",
+ "service":"Sanjeevani AI Backend"
+}
+```
+
+# Step 5: Open Swagger Documentation
+
+FastAPI automatically provides API documentation.
+
+Open:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+Swagger UI allows testing API endpoints directly.
 
 
-* Frontend interface components integrated
+# Step 6: Run Frontend
+
+The frontend is a static HTML/CSS/JavaScript application.
+
+No Node.js installation is required.
 
 
+## Option 1: VS Code Live Server
 
-## Future Work
+1. Open project in VS Code
+2. Install Live Server extension
+3. Open:
 
-* Integrate Bhashini Speech-to-Text API
+```
+frontend/index.html
+```
 
+4. Click:
 
-* Integrate Bhashini Translation API
-
-
-* Integrate Gemini/OpenAI for medical parsing
-
-
-* Generate PDF prescriptions
-
-
-* Store consultation history in SQLite
-
-
-* Electronic Health Record (EHR) integration
+```
+Go Live
+```
 
 
-* Doctor authentication and dashboard
+## Option 2: Python Static Server
+
+Navigate:
+
+```bash
+cd frontend
+```
+
+Run:
+
+```bash
+python -m http.server 8080
+```
+
+Open:
+
+```
+http://localhost:8080
+```
+
+# Running Complete Application
+
+The application requires two running terminals.
 
 
+## Terminal 1: Backend
 
-## Team
+```bash
+cd Sanjeevani_AI/backend
 
-* **Shreya Borse** – AI & Backend
+venv\Scripts\activate
+
+cd app
+
+uvicorn main:app --reload
+```
+
+Backend runs at:
+
+```
+http://127.0.0.1:8000
+```
 
 
-* **Gayatri** – Frontend
+## Terminal 2: Frontend
+
+```bash
+cd Sanjeevani_AI/frontend
+
+python -m http.server 8080
+```
+
+Frontend runs at:
+
+```
+http://localhost:8080
+```
+
+# Application Workflow
+
+1. Doctor uploads consultation audio
+2. Frontend sends audio to FastAPI backend
+3. Backend stores audio file
+4. Speech module converts audio into text
+5. Translation module converts language
+6. Medical parser extracts information
+7. Structured medical JSON is returned
+8. Prescription PDF is generated
 
 
-* **Mayuri** – Automation & Workflow
+# Current Implementation Status
+
+Completed:
+
+- FastAPI backend
+- REST API development
+- Audio upload endpoint
+- Speech-to-text module
+- Translation module
+- Medical parser module
+- Database integration
+- PDF generation
+- Frontend dashboard
+- Frontend-backend integration
 
 
+# Future Enhancements
 
-## License
+## AI Improvements
+
+- Integrate OpenAI Whisper / Bhashini
+- Real-time speech recognition
+- Medical LLM integration
+- Better multilingual support
+
+## Healthcare Features
+
+- Patient authentication
+- Doctor dashboard
+- Electronic Health Record integration
+- Appointment management
+- Cloud deployment
+- Secure medical data storage
+
+
+# Team
+
+| Member | Responsibility |
+|--------|----------------|
+| Shreya Borse | AI & Backend Development |
+| Gayatri | Frontend Development |
+| Mayuri | Automation & Workflow |
+
+
+# License
 
 This project is developed for educational and hackathon purposes.
